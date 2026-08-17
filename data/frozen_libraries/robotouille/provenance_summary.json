@@ -1,0 +1,282 @@
+{
+  "created_at": "2026-05-16T09:12:02Z",
+  "source_root": "/workspace/ReCap_pro/robotouille-recap/outputs/fair_baselines/2026-05-16_configtemp_recap_baseline_complete_for_skill/recap",
+  "splits": [
+    "synchronous",
+    "asynchronous"
+  ],
+  "available_successes": 121,
+  "selected_count": 121,
+  "selection": "all_successes",
+  "min_support": 1,
+  "skill_schema": "canonical_leaf_task_action_v1",
+  "warnings": [],
+  "output_root": "/workspace/ReCap_pro/robotouille-recap/outputs/recap_skill_frozen/2026-05-16_configtemp_complete_canonical_leaf_task_all_success_support1",
+  "skill_library_path": "/workspace/ReCap_pro/robotouille-recap/outputs/recap_skill_frozen/2026-05-16_configtemp_complete_canonical_leaf_task_all_success_support1/skill_library/frozen_recap_skill_library.json",
+  "candidate_count": 3818,
+  "compiled_event_count": 3785,
+  "compiled_kind_events": {
+    "leaf_reflex": 3785
+  },
+  "pruning": {
+    "before_count": 329,
+    "after_count": 329,
+    "min_support": 1,
+    "dropped": {}
+  },
+  "library": {
+    "skill_count": 329,
+    "kind_counts": {
+      "leaf_reflex": 329
+    },
+    "support_histogram": {
+      "1": 124,
+      "2": 36,
+      "3": 23,
+      "4": 13,
+      "5": 9,
+      "6": 10,
+      "7": 7,
+      "8": 7,
+      "9": 14,
+      "10": 10,
+      "11": 5,
+      "12": 8,
+      "13": 3,
+      "14": 5,
+      "16": 5,
+      "17": 2,
+      "18": 4,
+      "19": 1,
+      "20": 3,
+      "21": 1,
+      "22": 1,
+      "23": 3,
+      "24": 1,
+      "25": 1,
+      "26": 3,
+      "29": 1,
+      "30": 1,
+      "32": 2,
+      "33": 2,
+      "39": 3,
+      "40": 1,
+      "43": 1,
+      "44": 2,
+      "45": 5,
+      "52": 1,
+      "55": 2,
+      "58": 1,
+      "61": 1,
+      "65": 1,
+      "72": 1,
+      "88": 1,
+      "102": 1,
+      "166": 1,
+      "183": 1,
+      "609": 1
+    },
+    "top_skills": [
+      {
+        "id": "leaf_792e728633cd",
+        "kind": "leaf_reflex",
+        "support": 609,
+        "confidence": 0.9984,
+        "intent": "Move robot1 from table3 to table2",
+        "canonical_task": "move robot# from table# to table#",
+        "canonical_action": "move robot# from table# to table#",
+        "example_action": "Move robot1 from table6 to table1"
+      },
+      {
+        "id": "leaf_adc3b6ca844c",
+        "kind": "leaf_reflex",
+        "support": 183,
+        "confidence": 0.9946,
+        "intent": "Move robot1 from table4 to board1",
+        "canonical_task": "move robot# from table# to board#",
+        "canonical_action": "move robot# from table# to board#",
+        "example_action": "Move robot1 from table3 to board1"
+      },
+      {
+        "id": "leaf_f39a285808a0",
+        "kind": "leaf_reflex",
+        "support": 166,
+        "confidence": 0.994,
+        "intent": "Move robot1 from board1 to table4",
+        "canonical_task": "move robot# from board# to table#",
+        "canonical_action": "move robot# from board# to table#",
+        "example_action": "Move robot1 from board1 to table1"
+      },
+      {
+        "id": "leaf_cf34190ec379",
+        "kind": "leaf_reflex",
+        "support": 102,
+        "confidence": 0.9904,
+        "intent": "Move robot1 from stove1 to table3",
+        "canonical_task": "move robot# from stove# to table#",
+        "canonical_action": "move robot# from stove# to table#",
+        "example_action": "Move robot1 from stove1 to table4"
+      },
+      {
+        "id": "leaf_230bb4d27884",
+        "kind": "leaf_reflex",
+        "support": 88,
+        "confidence": 0.9889,
+        "intent": "Move robot1 from table1 to stove1",
+        "canonical_task": "move robot# from table# to stove#",
+        "canonical_action": "move robot# from table# to stove#",
+        "example_action": "Move robot1 from table4 to stove1"
+      },
+      {
+        "id": "leaf_151aac53b2d2",
+        "kind": "leaf_reflex",
+        "support": 72,
+        "confidence": 0.9865,
+        "intent": "Pick up bread2 from table4 using robot1",
+        "canonical_task": "pick up bread# from table# using robot#",
+        "canonical_action": "pick up bread# from table# using robot#",
+        "example_action": "Pick up bread2 from table6 using robot1"
+      },
+      {
+        "id": "leaf_90c6a2668104",
+        "kind": "leaf_reflex",
+        "support": 65,
+        "confidence": 0.9851,
+        "intent": "move robot1 to table3",
+        "canonical_task": "move robot# to table#",
+        "canonical_action": "move robot# from table# to table#",
+        "example_action": "Move robot1 from table2 to table4"
+      },
+      {
+        "id": "leaf_328edd044624",
+        "kind": "leaf_reflex",
+        "support": 61,
+        "confidence": 0.9841,
+        "intent": "Pick up lettuce1 from board1 using robot1",
+        "canonical_task": "pick up lettuce# from board# using robot#",
+        "canonical_action": "pick up lettuce# from board# using robot#",
+        "example_action": "Pick up lettuce1 from board1 using robot1"
+      },
+      {
+        "id": "leaf_c0dce4ec641b",
+        "kind": "leaf_reflex",
+        "support": 58,
+        "confidence": 0.9833,
+        "intent": "Cut lettuce1 on board1 using robot1",
+        "canonical_task": "cut lettuce# on board# using robot#",
+        "canonical_action": "cut lettuce# on board# using robot#",
+        "example_action": "Cut lettuce1 on board1 using robot1"
+      },
+      {
+        "id": "leaf_cb92a925b2d9",
+        "kind": "leaf_reflex",
+        "support": 55,
+        "confidence": 0.9825,
+        "intent": "Move robot1 from fryer1 to table4",
+        "canonical_task": "move robot# from fryer# to table#",
+        "canonical_action": "move robot# from fryer# to table#",
+        "example_action": "Move robot1 from fryer1 to table1"
+      },
+      {
+        "id": "leaf_175098241b61",
+        "kind": "leaf_reflex",
+        "support": 55,
+        "confidence": 0.9825,
+        "intent": "Place bread1 on table4 using robot1",
+        "canonical_task": "place bread# on table# using robot#",
+        "canonical_action": "place bread# on table# using robot#",
+        "example_action": "Place bread1 on table1 using robot1"
+      },
+      {
+        "id": "leaf_a076330d6576",
+        "kind": "leaf_reflex",
+        "support": 52,
+        "confidence": 0.9815,
+        "intent": "Place lettuce1 on board1 using robot1",
+        "canonical_task": "place lettuce# on board# using robot#",
+        "canonical_action": "place lettuce# on board# using robot#",
+        "example_action": "Place lettuce1 on board1 using robot1"
+      },
+      {
+        "id": "leaf_7b67002b0bcd",
+        "kind": "leaf_reflex",
+        "support": 45,
+        "confidence": 0.9787,
+        "intent": "Pick up cheese1 from table3 using robot1",
+        "canonical_task": "pick up cheese# from table# using robot#",
+        "canonical_action": "pick up cheese# from table# using robot#",
+        "example_action": "Pick up cheese1 from table5 using robot1"
+      },
+      {
+        "id": "leaf_2ce5ea7bd2cf",
+        "kind": "leaf_reflex",
+        "support": 45,
+        "confidence": 0.9787,
+        "intent": "Pick up lettuce1 from table4 using robot1",
+        "canonical_task": "pick up lettuce# from table# using robot#",
+        "canonical_action": "pick up lettuce# from table# using robot#",
+        "example_action": "Pick up lettuce1 from table7 using robot1"
+      },
+      {
+        "id": "leaf_35b92fabea86",
+        "kind": "leaf_reflex",
+        "support": 45,
+        "confidence": 0.9787,
+        "intent": "Pick up tomato1 from board1 using robot1",
+        "canonical_task": "pick up tomato# from board# using robot#",
+        "canonical_action": "pick up tomato# from board# using robot#",
+        "example_action": "Pick up tomato1 from board1 using robot1"
+      },
+      {
+        "id": "leaf_a5bfc8ff5cf9",
+        "kind": "leaf_reflex",
+        "support": 45,
+        "confidence": 0.9787,
+        "intent": "Pick up patty1 from table1 using robot1",
+        "canonical_task": "pick up patty# from table# using robot#",
+        "canonical_action": "pick up patty# from table# using robot#",
+        "example_action": "Pick up patty1 from table1 using robot1"
+      },
+      {
+        "id": "leaf_44a7e0e25df7",
+        "kind": "leaf_reflex",
+        "support": 45,
+        "confidence": 0.9787,
+        "intent": "Stack cheese1 on top of patty1 using robot1",
+        "canonical_task": "stack cheese# on top of patty# using robot#",
+        "canonical_action": "stack cheese# on top of patty# using robot#",
+        "example_action": "Stack cheese1 on top of patty1 using robot1"
+      },
+      {
+        "id": "leaf_f6c2b1b74574",
+        "kind": "leaf_reflex",
+        "support": 44,
+        "confidence": 0.9783,
+        "intent": "Cut tomato1 on board1 using robot1",
+        "canonical_task": "cut tomato# on board# using robot#",
+        "canonical_action": "cut tomato# on board# using robot#",
+        "example_action": "Cut tomato1 on board1 using robot1"
+      },
+      {
+        "id": "leaf_31e93d8a37fd",
+        "kind": "leaf_reflex",
+        "support": 44,
+        "confidence": 0.9783,
+        "intent": "Pick up topbun1 from table2 using robot1",
+        "canonical_task": "pick up topbun# from table# using robot#",
+        "canonical_action": "pick up topbun# from table# using robot#",
+        "example_action": "Pick up topbun1 from table2 using robot1"
+      },
+      {
+        "id": "leaf_8fdb50a1815f",
+        "kind": "leaf_reflex",
+        "support": 43,
+        "confidence": 0.9778,
+        "intent": "Stack patty1 on top of bottombun1 using robot1",
+        "canonical_task": "stack patty# on top of bottombun# using robot#",
+        "canonical_action": "stack patty# on top of bottombun# using robot#",
+        "example_action": "Stack patty1 on top of bottombun1 using robot1"
+      }
+    ]
+  }
+}

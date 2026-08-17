@@ -1,0 +1,7 @@
+# 控制跑哪些关卡和 seed
+evaluate: false         # Whether or not to evaluate over the following environments
+environment_names: []   # List of environment names to evaluate over
+optimal_steps: []       # The optimal number of steps for the default environment
+testing_seeds: [42, 84, 126, 168, 210, 252, 294, 336, 378, 420]
+results_path: ${hydra:runtime.output_dir}/results.json
+ablation: "original"

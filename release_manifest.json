@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "release_name": "harecap-release",
+  "snapshot_date": "2026-08-17",
+  "source_commit": "790388838d58b9b068b19404f6e9f95608e0e572",
+  "source_worktree_was_dirty": true,
+  "method": "HaReCAP",
+  "environments": [
+    "Robotouille",
+    "ALFWorld"
+  ],
+  "frozen_libraries": {
+    "robotouille": {
+      "path": "data/frozen_libraries/robotouille/frozen_leaf_reflex_library.json",
+      "rules": 329,
+      "sha256": "3675538fc6f5dc71550e68d8cca7f256530fb73b8765b7b7111d8dbf1527c61f"
+    },
+    "alfworld": {
+      "path": "data/frozen_libraries/alfworld/frozen_habitual_action_library.json",
+      "rules": 138,
+      "sha256": "2b9b015d8814f8ca570e77771c992905dad6d03589bddf73475e1e4e243540ab"
+    }
+  },
+  "robotouille_compiled_events": 3785,
+  "excluded_from_snapshot": [
+    "API credentials",
+    "virtual environments",
+    "downloaded ALFWorld data",
+    "large experiment logs",
+    "temporary and cache files"
+  ]
+}

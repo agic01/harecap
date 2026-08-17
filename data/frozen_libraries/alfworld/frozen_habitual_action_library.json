@@ -1,0 +1,1076 @@
+{
+  "source": "outputs/alfworld_qwen35_rerun_20260508/recap/episodes.jsonl",
+  "normalization": "lowercase + whitespace collapse + numeric ids -> <id>",
+  "min_support_saved": 1,
+  "skill_count": 138,
+  "skills": [
+    {
+      "canonical_action": "go to cabinet <id>",
+      "support": 201,
+      "examples": [
+        "go to cabinet 1",
+        "go to cabinet 2",
+        "go to cabinet 3",
+        "go to cabinet 4",
+        "go to cabinet 5",
+        "go to cabinet 6"
+      ]
+    },
+    {
+      "canonical_action": "go to drawer <id>",
+      "support": 155,
+      "examples": [
+        "go to drawer 1",
+        "go to drawer 2",
+        "go to drawer 3",
+        "go to drawer 4",
+        "go to drawer 5",
+        "go to drawer 6"
+      ]
+    },
+    {
+      "canonical_action": "go to countertop <id>",
+      "support": 133,
+      "examples": [
+        "go to countertop 1",
+        "go to countertop 2",
+        "go to countertop 3"
+      ]
+    },
+    {
+      "canonical_action": "go to shelf <id>",
+      "support": 129,
+      "examples": [
+        "go to shelf 1",
+        "go to shelf 10",
+        "go to shelf 11",
+        "go to shelf 12",
+        "go to shelf 2",
+        "go to shelf 3",
+        "go to shelf 4",
+        "go to shelf 5"
+      ]
+    },
+    {
+      "canonical_action": "open cabinet <id>",
+      "support": 124,
+      "examples": [
+        "open cabinet 1",
+        "open cabinet 2",
+        "open cabinet 3",
+        "open cabinet 4",
+        "open cabinet 5",
+        "open cabinet 6"
+      ]
+    },
+    {
+      "canonical_action": "open drawer <id>",
+      "support": 123,
+      "examples": [
+        "open drawer 1",
+        "open drawer 2",
+        "open drawer 3",
+        "open drawer 4",
+        "open drawer 5",
+        "open drawer 6"
+      ]
+    },
+    {
+      "canonical_action": "go to stoveburner <id>",
+      "support": 52,
+      "examples": [
+        "go to stoveburner 1",
+        "go to stoveburner 2",
+        "go to stoveburner 3",
+        "go to stoveburner 4"
+      ]
+    },
+    {
+      "canonical_action": "go to sinkbasin <id>",
+      "support": 48,
+      "examples": [
+        "go to sinkbasin 1",
+        "go to sinkbasin 2"
+      ]
+    },
+    {
+      "canonical_action": "go to fridge <id>",
+      "support": 47,
+      "examples": [
+        "go to fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "go to desk <id>",
+      "support": 42,
+      "examples": [
+        "go to desk 1",
+        "go to desk 2"
+      ]
+    },
+    {
+      "canonical_action": "go to microwave <id>",
+      "support": 31,
+      "examples": [
+        "go to microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "open fridge <id>",
+      "support": 26,
+      "examples": [
+        "open fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "go to garbagecan <id>",
+      "support": 23,
+      "examples": [
+        "go to garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "use desklamp <id>",
+      "support": 17,
+      "examples": [
+        "use desklamp 1"
+      ]
+    },
+    {
+      "canonical_action": "go to safe <id>",
+      "support": 16,
+      "examples": [
+        "go to safe 1"
+      ]
+    },
+    {
+      "canonical_action": "go to coffeemachine <id>",
+      "support": 12,
+      "examples": [
+        "go to coffeemachine 1"
+      ]
+    },
+    {
+      "canonical_action": "open safe <id>",
+      "support": 11,
+      "examples": [
+        "open safe 1"
+      ]
+    },
+    {
+      "canonical_action": "open microwave <id>",
+      "support": 10,
+      "examples": [
+        "open microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "take mug <id> from countertop <id>",
+      "support": 9,
+      "examples": [
+        "take mug 1 from countertop 1",
+        "take mug 1 from countertop 2",
+        "take mug 2 from countertop 1",
+        "take mug 3 from countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "take soapbar <id> from countertop <id>",
+      "support": 9,
+      "examples": [
+        "take soapbar 1 from countertop 1",
+        "take soapbar 2 from countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "go to sofa <id>",
+      "support": 8,
+      "examples": [
+        "go to sofa 1"
+      ]
+    },
+    {
+      "canonical_action": "move mug <id> to coffeemachine <id>",
+      "support": 8,
+      "examples": [
+        "move mug 1 to coffeemachine 1",
+        "move mug 2 to coffeemachine 1",
+        "move mug 3 to coffeemachine 1"
+      ]
+    },
+    {
+      "canonical_action": "examine drawer <id>",
+      "support": 7,
+      "examples": [
+        "examine drawer 3"
+      ]
+    },
+    {
+      "canonical_action": "go to armchair <id>",
+      "support": 7,
+      "examples": [
+        "go to armchair 1"
+      ]
+    },
+    {
+      "canonical_action": "go to toilet <id>",
+      "support": 7,
+      "examples": [
+        "go to toilet 1"
+      ]
+    },
+    {
+      "canonical_action": "take cd <id> from desk <id>",
+      "support": 7,
+      "examples": [
+        "take cd 1 from desk 1",
+        "take cd 1 from desk 2",
+        "take cd 2 from desk 1",
+        "take cd 2 from desk 2"
+      ]
+    },
+    {
+      "canonical_action": "clean soapbar <id> with sinkbasin <id>",
+      "support": 6,
+      "examples": [
+        "clean soapbar 1 with sinkbasin 1",
+        "clean soapbar 4 with sinkbasin 1"
+      ]
+    },
+    {
+      "canonical_action": "cool mug <id> with fridge <id>",
+      "support": 6,
+      "examples": [
+        "cool mug 1 with fridge 1",
+        "cool mug 2 with fridge 1",
+        "cool mug 3 with fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "heat apple <id> with microwave <id>",
+      "support": 6,
+      "examples": [
+        "heat apple 1 with microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "move cd <id> to safe <id>",
+      "support": 6,
+      "examples": [
+        "move cd 1 to safe 1",
+        "move cd 2 to safe 1",
+        "move cd 3 to safe 1"
+      ]
+    },
+    {
+      "canonical_action": "move pillow <id> to sofa <id>",
+      "support": 6,
+      "examples": [
+        "move pillow 1 to sofa 1",
+        "move pillow 2 to sofa 1"
+      ]
+    },
+    {
+      "canonical_action": "move soapbar <id> to garbagecan <id>",
+      "support": 6,
+      "examples": [
+        "move soapbar 1 to garbagecan 1",
+        "move soapbar 2 to garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "take mug <id> from shelf <id>",
+      "support": 6,
+      "examples": [
+        "take mug 1 from shelf 1",
+        "take mug 1 from shelf 2",
+        "take mug 1 from shelf 3",
+        "take mug 2 from shelf 1"
+      ]
+    },
+    {
+      "canonical_action": "take pillow <id> from armchair <id>",
+      "support": 6,
+      "examples": [
+        "take pillow 1 from armchair 1",
+        "take pillow 2 from armchair 1"
+      ]
+    },
+    {
+      "canonical_action": "heat mug <id> with microwave <id>",
+      "support": 5,
+      "examples": [
+        "heat mug 1 with microwave 1",
+        "heat mug 2 with microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "move mug <id> to cabinet <id>",
+      "support": 5,
+      "examples": [
+        "move mug 1 to cabinet 1",
+        "move mug 2 to cabinet 1",
+        "move mug 3 to cabinet 1"
+      ]
+    },
+    {
+      "canonical_action": "move peppershaker <id> to drawer <id>",
+      "support": 5,
+      "examples": [
+        "move peppershaker 1 to drawer 1",
+        "move peppershaker 2 to drawer 1",
+        "move peppershaker 4 to drawer 1"
+      ]
+    },
+    {
+      "canonical_action": "move soapbar <id> to cabinet <id>",
+      "support": 5,
+      "examples": [
+        "move soapbar 1 to cabinet 1",
+        "move soapbar 2 to cabinet 1"
+      ]
+    },
+    {
+      "canonical_action": "take pan <id> from stoveburner <id>",
+      "support": 5,
+      "examples": [
+        "take pan 1 from stoveburner 1",
+        "take pan 1 from stoveburner 2",
+        "take pan 2 from stoveburner 1"
+      ]
+    },
+    {
+      "canonical_action": "take potato <id> from countertop <id>",
+      "support": 5,
+      "examples": [
+        "take potato 1 from countertop 1",
+        "take potato 1 from countertop 2"
+      ]
+    },
+    {
+      "canonical_action": "examine cabinet <id>",
+      "support": 4,
+      "examples": [
+        "examine cabinet 1",
+        "examine cabinet 2",
+        "examine cabinet 3"
+      ]
+    },
+    {
+      "canonical_action": "examine shelf <id>",
+      "support": 4,
+      "examples": [
+        "examine shelf 3"
+      ]
+    },
+    {
+      "canonical_action": "go to dresser <id>",
+      "support": 4,
+      "examples": [
+        "go to dresser 1"
+      ]
+    },
+    {
+      "canonical_action": "go to handtowelholder <id>",
+      "support": 4,
+      "examples": [
+        "go to handtowelholder 1",
+        "go to handtowelholder 2"
+      ]
+    },
+    {
+      "canonical_action": "move keychain <id> to safe <id>",
+      "support": 4,
+      "examples": [
+        "move keychain 1 to safe 1",
+        "move keychain 2 to safe 1",
+        "move keychain 3 to safe 1"
+      ]
+    },
+    {
+      "canonical_action": "take mug <id> from cabinet <id>",
+      "support": 4,
+      "examples": [
+        "take mug 1 from cabinet 3",
+        "take mug 1 from cabinet 4",
+        "take mug 3 from cabinet 6"
+      ]
+    },
+    {
+      "canonical_action": "take pencil <id> from desk <id>",
+      "support": 4,
+      "examples": [
+        "take pencil 1 from desk 1",
+        "take pencil 3 from desk 1"
+      ]
+    },
+    {
+      "canonical_action": "take tomato <id> from countertop <id>",
+      "support": 4,
+      "examples": [
+        "take tomato 1 from countertop 1",
+        "take tomato 1 from countertop 2",
+        "take tomato 1 from countertop 3"
+      ]
+    },
+    {
+      "canonical_action": "clean bowl <id> with sinkbasin <id>",
+      "support": 3,
+      "examples": [
+        "clean bowl 1 with sinkbasin 1"
+      ]
+    },
+    {
+      "canonical_action": "clean egg <id> with sinkbasin <id>",
+      "support": 3,
+      "examples": [
+        "clean egg 1 with sinkbasin 1",
+        "clean egg 2 with sinkbasin 1"
+      ]
+    },
+    {
+      "canonical_action": "clean knife <id> with sinkbasin <id>",
+      "support": 3,
+      "examples": [
+        "clean knife 1 with sinkbasin 1"
+      ]
+    },
+    {
+      "canonical_action": "clean mug <id> with sinkbasin <id>",
+      "support": 3,
+      "examples": [
+        "clean mug 1 with sinkbasin 1",
+        "clean mug 3 with sinkbasin 1"
+      ]
+    },
+    {
+      "canonical_action": "clean pan <id> with sinkbasin <id>",
+      "support": 3,
+      "examples": [
+        "clean pan 1 with sinkbasin 1"
+      ]
+    },
+    {
+      "canonical_action": "clean plate <id> with sinkbasin <id>",
+      "support": 3,
+      "examples": [
+        "clean plate 1 with sinkbasin 1"
+      ]
+    },
+    {
+      "canonical_action": "clean spatula <id> with sinkbasin <id>",
+      "support": 3,
+      "examples": [
+        "clean spatula 1 with sinkbasin 1"
+      ]
+    },
+    {
+      "canonical_action": "cool bread <id> with fridge <id>",
+      "support": 3,
+      "examples": [
+        "cool bread 1 with fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "cool lettuce <id> with fridge <id>",
+      "support": 3,
+      "examples": [
+        "cool lettuce 1 with fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "cool potato <id> with fridge <id>",
+      "support": 3,
+      "examples": [
+        "cool potato 1 with fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "go to bed <id>",
+      "support": 3,
+      "examples": [
+        "go to bed 1"
+      ]
+    },
+    {
+      "canonical_action": "go to toaster <id>",
+      "support": 3,
+      "examples": [
+        "go to toaster 1"
+      ]
+    },
+    {
+      "canonical_action": "heat egg <id> with microwave <id>",
+      "support": 3,
+      "examples": [
+        "heat egg 1 with microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "heat tomato <id> with microwave <id>",
+      "support": 3,
+      "examples": [
+        "heat tomato 1 with microwave 1",
+        "heat tomato 2 with microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "move apple <id> to fridge <id>",
+      "support": 3,
+      "examples": [
+        "move apple 1 to fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "move apple <id> to garbagecan <id>",
+      "support": 3,
+      "examples": [
+        "move apple 1 to garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "move bowl <id> to cabinet <id>",
+      "support": 3,
+      "examples": [
+        "move bowl 1 to cabinet 1"
+      ]
+    },
+    {
+      "canonical_action": "move bread <id> to countertop <id>",
+      "support": 3,
+      "examples": [
+        "move bread 1 to countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "move egg <id> to garbagecan <id>",
+      "support": 3,
+      "examples": [
+        "move egg 1 to garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "move egg <id> to microwave <id>",
+      "support": 3,
+      "examples": [
+        "move egg 1 to microwave 1",
+        "move egg 2 to microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "move knife <id> to countertop <id>",
+      "support": 3,
+      "examples": [
+        "move knife 1 to countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "move lettuce <id> to countertop <id>",
+      "support": 3,
+      "examples": [
+        "move lettuce 1 to countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "move mug <id> to desk <id>",
+      "support": 3,
+      "examples": [
+        "move mug 1 to desk 1",
+        "move mug 2 to desk 1"
+      ]
+    },
+    {
+      "canonical_action": "move pan <id> to countertop <id>",
+      "support": 3,
+      "examples": [
+        "move pan 1 to countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "move pencil <id> to shelf <id>",
+      "support": 3,
+      "examples": [
+        "move pencil 1 to shelf 1"
+      ]
+    },
+    {
+      "canonical_action": "move plate <id> to countertop <id>",
+      "support": 3,
+      "examples": [
+        "move plate 1 to countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "move potato <id> to microwave <id>",
+      "support": 3,
+      "examples": [
+        "move potato 1 to microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "move saltshaker <id> to cabinet <id>",
+      "support": 3,
+      "examples": [
+        "move saltshaker 1 to cabinet 1"
+      ]
+    },
+    {
+      "canonical_action": "move soapbar <id> to countertop <id>",
+      "support": 3,
+      "examples": [
+        "move soapbar 1 to countertop 1",
+        "move soapbar 4 to countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "move soapbottle <id> to toilet <id>",
+      "support": 3,
+      "examples": [
+        "move soapbottle 1 to toilet 1",
+        "move soapbottle 2 to toilet 1"
+      ]
+    },
+    {
+      "canonical_action": "move spatula <id> to drawer <id>",
+      "support": 3,
+      "examples": [
+        "move spatula 1 to drawer 1"
+      ]
+    },
+    {
+      "canonical_action": "move tomato <id> to garbagecan <id>",
+      "support": 3,
+      "examples": [
+        "move tomato 1 to garbagecan 1",
+        "move tomato 2 to garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "move vase <id> to safe <id>",
+      "support": 3,
+      "examples": [
+        "move vase 1 to safe 1",
+        "move vase 2 to safe 1"
+      ]
+    },
+    {
+      "canonical_action": "move watch <id> to safe <id>",
+      "support": 3,
+      "examples": [
+        "move watch 1 to safe 1"
+      ]
+    },
+    {
+      "canonical_action": "take apple <id> from countertop <id>",
+      "support": 3,
+      "examples": [
+        "take apple 1 from countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "take book <id> from bed <id>",
+      "support": 3,
+      "examples": [
+        "take book 1 from bed 1"
+      ]
+    },
+    {
+      "canonical_action": "take bread <id> from countertop <id>",
+      "support": 3,
+      "examples": [
+        "take bread 1 from countertop 3"
+      ]
+    },
+    {
+      "canonical_action": "take egg <id> from countertop <id>",
+      "support": 3,
+      "examples": [
+        "take egg 1 from countertop 1",
+        "take egg 1 from countertop 3"
+      ]
+    },
+    {
+      "canonical_action": "take knife <id> from countertop <id>",
+      "support": 3,
+      "examples": [
+        "take knife 1 from countertop 2",
+        "take knife 1 from countertop 3"
+      ]
+    },
+    {
+      "canonical_action": "take lettuce <id> from countertop <id>",
+      "support": 3,
+      "examples": [
+        "take lettuce 1 from countertop 1",
+        "take lettuce 1 from countertop 2"
+      ]
+    },
+    {
+      "canonical_action": "take peppershaker <id> from cabinet <id>",
+      "support": 3,
+      "examples": [
+        "take peppershaker 2 from cabinet 1",
+        "take peppershaker 4 from cabinet 1"
+      ]
+    },
+    {
+      "canonical_action": "take peppershaker <id> from countertop <id>",
+      "support": 3,
+      "examples": [
+        "take peppershaker 1 from countertop 1",
+        "take peppershaker 1 from countertop 3",
+        "take peppershaker 4 from countertop 3"
+      ]
+    },
+    {
+      "canonical_action": "take plate <id> from cabinet <id>",
+      "support": 3,
+      "examples": [
+        "take plate 1 from cabinet 1",
+        "take plate 1 from cabinet 3"
+      ]
+    },
+    {
+      "canonical_action": "take soapbar <id> from toilet <id>",
+      "support": 3,
+      "examples": [
+        "take soapbar 1 from toilet 1",
+        "take soapbar 2 from toilet 1"
+      ]
+    },
+    {
+      "canonical_action": "take spatula <id> from countertop <id>",
+      "support": 3,
+      "examples": [
+        "take spatula 1 from countertop 2",
+        "take spatula 1 from countertop 3"
+      ]
+    },
+    {
+      "canonical_action": "cool pan <id> with fridge <id>",
+      "support": 2,
+      "examples": [
+        "cool pan 1 with fridge 1",
+        "cool pan 2 with fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "cool tomato <id> with fridge <id>",
+      "support": 2,
+      "examples": [
+        "cool tomato 1 with fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "heat cup <id> with microwave <id>",
+      "support": 2,
+      "examples": [
+        "heat cup 1 with microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "heat potato <id> with microwave <id>",
+      "support": 2,
+      "examples": [
+        "heat potato 1 with microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "look",
+      "support": 2,
+      "examples": [
+        "look"
+      ]
+    },
+    {
+      "canonical_action": "move potato <id> to garbagecan <id>",
+      "support": 2,
+      "examples": [
+        "move potato 1 to garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "move saltshaker <id> to drawer <id>",
+      "support": 2,
+      "examples": [
+        "move saltshaker 1 to drawer 1"
+      ]
+    },
+    {
+      "canonical_action": "move tomato <id> to microwave <id>",
+      "support": 2,
+      "examples": [
+        "move tomato 1 to microwave 1"
+      ]
+    },
+    {
+      "canonical_action": "take alarmclock <id> from desk <id>",
+      "support": 2,
+      "examples": [
+        "take alarmclock 1 from desk 1",
+        "take alarmclock 1 from desk 2"
+      ]
+    },
+    {
+      "canonical_action": "take apple <id> from garbagecan <id>",
+      "support": 2,
+      "examples": [
+        "take apple 1 from garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "take bowl <id> from cabinet <id>",
+      "support": 2,
+      "examples": [
+        "take bowl 1 from cabinet 1",
+        "take bowl 1 from cabinet 4"
+      ]
+    },
+    {
+      "canonical_action": "take bowl <id> from desk <id>",
+      "support": 2,
+      "examples": [
+        "take bowl 1 from desk 2"
+      ]
+    },
+    {
+      "canonical_action": "take cup <id> from cabinet <id>",
+      "support": 2,
+      "examples": [
+        "take cup 1 from cabinet 2",
+        "take cup 1 from cabinet 3"
+      ]
+    },
+    {
+      "canonical_action": "take egg <id> from fridge <id>",
+      "support": 2,
+      "examples": [
+        "take egg 1 from fridge 1",
+        "take egg 2 from fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "take saltshaker <id> from cabinet <id>",
+      "support": 2,
+      "examples": [
+        "take saltshaker 1 from cabinet 1",
+        "take saltshaker 1 from cabinet 2"
+      ]
+    },
+    {
+      "canonical_action": "take saltshaker <id> from shelf <id>",
+      "support": 2,
+      "examples": [
+        "take saltshaker 1 from shelf 1",
+        "take saltshaker 1 from shelf 2"
+      ]
+    },
+    {
+      "canonical_action": "take soapbar <id> from cabinet <id>",
+      "support": 2,
+      "examples": [
+        "take soapbar 2 from cabinet 4",
+        "take soapbar 4 from cabinet 4"
+      ]
+    },
+    {
+      "canonical_action": "take soapbottle <id> from cabinet <id>",
+      "support": 2,
+      "examples": [
+        "take soapbottle 1 from cabinet 4",
+        "take soapbottle 2 from cabinet 3"
+      ]
+    },
+    {
+      "canonical_action": "take vase <id> from shelf <id>",
+      "support": 2,
+      "examples": [
+        "take vase 1 from shelf 10",
+        "take vase 2 from shelf 6"
+      ]
+    },
+    {
+      "canonical_action": "take watch <id> from drawer <id>",
+      "support": 2,
+      "examples": [
+        "take watch 1 from drawer 1",
+        "take watch 1 from drawer 5"
+      ]
+    },
+    {
+      "canonical_action": "examine coffeemachine <id>",
+      "support": 1,
+      "examples": [
+        "examine coffeemachine 1"
+      ]
+    },
+    {
+      "canonical_action": "go to sidetable <id>",
+      "support": 1,
+      "examples": [
+        "go to sidetable 1"
+      ]
+    },
+    {
+      "canonical_action": "go to toiletpaperhanger <id>",
+      "support": 1,
+      "examples": [
+        "go to toiletpaperhanger 1"
+      ]
+    },
+    {
+      "canonical_action": "go to towelholder <id>",
+      "support": 1,
+      "examples": [
+        "go to towelholder 1"
+      ]
+    },
+    {
+      "canonical_action": "move cup <id> to cabinet <id>",
+      "support": 1,
+      "examples": [
+        "move cup 1 to cabinet 1"
+      ]
+    },
+    {
+      "canonical_action": "move cup <id> to countertop <id>",
+      "support": 1,
+      "examples": [
+        "move cup 1 to countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "move peppershaker <id> to cabinet <id>",
+      "support": 1,
+      "examples": [
+        "move peppershaker 4 to cabinet 1"
+      ]
+    },
+    {
+      "canonical_action": "take apple <id> from fridge <id>",
+      "support": 1,
+      "examples": [
+        "take apple 1 from fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "take bowl <id> from countertop <id>",
+      "support": 1,
+      "examples": [
+        "take bowl 1 from countertop 3"
+      ]
+    },
+    {
+      "canonical_action": "take bowl <id> from shelf <id>",
+      "support": 1,
+      "examples": [
+        "take bowl 1 from shelf 2"
+      ]
+    },
+    {
+      "canonical_action": "take cd <id> from drawer <id>",
+      "support": 1,
+      "examples": [
+        "take cd 3 from drawer 4"
+      ]
+    },
+    {
+      "canonical_action": "take cd <id> from garbagecan <id>",
+      "support": 1,
+      "examples": [
+        "take cd 2 from garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "take egg <id> from garbagecan <id>",
+      "support": 1,
+      "examples": [
+        "take egg 1 from garbagecan 1"
+      ]
+    },
+    {
+      "canonical_action": "take keychain <id> from drawer <id>",
+      "support": 1,
+      "examples": [
+        "take keychain 3 from drawer 4"
+      ]
+    },
+    {
+      "canonical_action": "take keychain <id> from dresser <id>",
+      "support": 1,
+      "examples": [
+        "take keychain 1 from dresser 1"
+      ]
+    },
+    {
+      "canonical_action": "take keychain <id> from sidetable <id>",
+      "support": 1,
+      "examples": [
+        "take keychain 1 from sidetable 1"
+      ]
+    },
+    {
+      "canonical_action": "take keychain <id> from sofa <id>",
+      "support": 1,
+      "examples": [
+        "take keychain 2 from sofa 1"
+      ]
+    },
+    {
+      "canonical_action": "take mug <id> from fridge <id>",
+      "support": 1,
+      "examples": [
+        "take mug 1 from fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "take pencil <id> from drawer <id>",
+      "support": 1,
+      "examples": [
+        "take pencil 2 from drawer 5"
+      ]
+    },
+    {
+      "canonical_action": "take pencil <id> from shelf <id>",
+      "support": 1,
+      "examples": [
+        "take pencil 1 from shelf 2"
+      ]
+    },
+    {
+      "canonical_action": "take saltshaker <id> from drawer <id>",
+      "support": 1,
+      "examples": [
+        "take saltshaker 1 from drawer 1"
+      ]
+    },
+    {
+      "canonical_action": "take soapbottle <id> from countertop <id>",
+      "support": 1,
+      "examples": [
+        "take soapbottle 1 from countertop 1"
+      ]
+    },
+    {
+      "canonical_action": "take tomato <id> from fridge <id>",
+      "support": 1,
+      "examples": [
+        "take tomato 2 from fridge 1"
+      ]
+    },
+    {
+      "canonical_action": "take vase <id> from dresser <id>",
+      "support": 1,
+      "examples": [
+        "take vase 1 from dresser 1"
+      ]
+    },
+    {
+      "canonical_action": "take watch <id> from dresser <id>",
+      "support": 1,
+      "examples": [
+        "take watch 1 from dresser 1"
+      ]
+    }
+  ]
+}

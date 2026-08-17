@@ -1,0 +1,113 @@
+# 控制 agent 的模型、prompt 和历史策略
+llm_model: ${oc.env:LLM_MODEL,gpt-4o}                           # The name of the LLM model to use
+temperature: 0.0                                                # The temperature to use for sampling
+max_attempts: 10                                                # The maximum number of attempts to query the LLM for a valid response
+debug: False                                                    # Whether to enable debug mode for the LLM (see LLM agent for specific behavior)
+sleep_time: 5                                                   # The time to sleep between LLM queries
+feedback_steps: 5                                               # The maximum number of times to provide feedback for the LLM agent (before retrying)
+feedback_attempts: 3                                            # The number of attempts to exceed feedback for the LLM agent (terminates when met)
+
+# Provider-specific API options. API key, base URL, and model name stay in .env.
+api:
+  provider: qwen
+  timeout: 60
+  max_retries: 2
+  max_tokens: 32768
+  max_parse_errors: 3
+  top_p: 0.8
+  presence_penalty: 1.5
+  response_format: json_object
+  qwen:
+    top_k: 20
+    chat_template_kwargs:
+      enable_thinking: false
+  deepseek:
+    thinking: disabled
+
+# [Reflexion only]
+retries: 0                                                      # The number of times to reset the environment and try again if the LLM agent fails
+
+# In-context examples
+num_examples: 0                                                 # The number of in-context examples to use for the LLM agent
+example_dir_path: null                                          # The directory containing the in-context examples
+
+# GPT Cost Estimator
+mock: False                                                     # [gpt-cost-estimator] Whether to mock API calls
+completion_tokens: 1                                            # [gpt-cost-estimator] The number of completion tokens to output for a mocked call
+
+# Context management
+context_token_limit: 32000                                      # Soft token budget for trimming long recursive chat histories
+
+# Logging
+log_path: ${hydra:runtime.output_dir}/in-context_example.txt    # The name of the file to save the log to
+
+# Stochasticity
+failure_probability: 0.0                                        # The probability of a failure occurring when querying the LLM agent
+
+# Hierarchical Experience Memory
+memory:
+  enabled: false
+  mode: none
+  storage_layout: legacy
+  directory: ${hydra:runtime.output_dir}/memory
+  raw_event_run_id: online
+  root_top_k: 2
+  subgoal_top_k: 3
+  failure_top_k: 3
+  min_score: 0.18
+  retrieval_strategy: stage_aligned
+  inject_memory_context: true
+  write_raw_events: true
+  use_structured_state: true
+  enable_episodic_memory: true
+  enable_failure_memory: true
+  enable_procedural_memory: false
+  enable_confidence_gating: true
+  enable_leaf_success_memory: true
+  enable_subtask_return_memory: true
+  update_confidence_on_leaf_success: true
+  update_confidence_on_subtask_return: true
+  defer_episodic_until_success: false
+  enable_episode_failure_memory: false
+  episode_failure_memory_depth: 3
+  episode_failure_confidence: 0.54
+  enable_repair_retrieval: false
+  repair_retrieval_policy: risk
+  repair_retrieval_preempts_episodic: false
+  repair_top_k: 2
+  enable_obligation_context: false
+  enable_selective_context: false
+  enable_goal_verifier: false
+  goal_verifier_inject_context: true
+  goal_verifier_block_completion: true
+  goal_verifier_include_type_hints: true
+  goal_verifier_goal_source: env_json
+  goal_contract_temperature: 0.0
+  goal_contract_retries: 1
+  goal_contract_critic_enabled: false
+  goal_contract_repair_rounds: 0
+  goal_contract_preparation_obligations: false
+  goal_verifier_block_unknown: false
+  goal_verifier_unknown_max_blocks: 1
+  selective_context_max_items: 1
+  selective_context_min_score: 0.35
+  selective_context_min_confidence: 0.48
+  write_parse_error_memory: true
+  max_think_chars: 1200
+  max_subtasks: 0
+  log_events: true
+
+# Prompts
+prompts:
+  action_proposal_prompt:
+    experiment_name: null
+    prompt_description: null
+    prompt_version: null
+    model: ${llm.llm_model}
+    temperature: ${llm.temperature}
+    max_attempts: ${llm.max_attempts}
+    debug: ${llm.debug}
+    sleep_time: ${llm.sleep_time}
+    mock: ${llm.mock}
+    completion_tokens: ${llm.completion_tokens}
+    api: ${llm.api}
