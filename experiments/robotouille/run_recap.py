@@ -23,9 +23,9 @@ def resolve_python():
     configured = os.getenv("RECAP_PYTHON")
     if configured:
         return Path(configured)
-    for venv_python in (ROOT / ".venv" / "bin" / "python", ROOT / ".venv" / "Scripts" / "python.exe"):
-        if venv_python.exists() and venv_python.stat().st_size > 0:
-            return venv_python
+    venv_python = ROOT / ".venv" / "bin" / "python"
+    if venv_python.exists() and venv_python.stat().st_size > 0:
+        return venv_python
     return Path(sys.executable)
 
 

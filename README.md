@@ -61,18 +61,11 @@ Robotouille requires Python 3.10.
 
 ### Installation
 
-Linux or macOS:
+On Linux:
 
 ```bash
 bash scripts/setup_robotouille.sh
 source experiments/robotouille/.venv/bin/activate
-```
-
-Windows PowerShell:
-
-```powershell
-./scripts/setup_robotouille.ps1
-./experiments/robotouille/.venv/Scripts/Activate.ps1
 ```
 
 ### Run HaReCAP
@@ -111,18 +104,11 @@ The locked ALFWorld environment uses Python 3.9.6 and [`uv`](https://docs.astral
 
 ### Installation
 
-Linux or macOS:
+On Linux:
 
 ```bash
 bash scripts/setup_alfworld.sh
 source experiments/alfworld/.venv/bin/activate
-```
-
-Windows PowerShell:
-
-```powershell
-./scripts/setup_alfworld.ps1
-./experiments/alfworld/.venv/Scripts/Activate.ps1
 ```
 
 ### Run ReCAP and HaReCAP
