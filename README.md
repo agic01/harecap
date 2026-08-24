@@ -1,154 +1,167 @@
 # HaReCAP
 
-HaReCAP（Habitual-action Grounded ReCAP）在 ReCAP 的递归规划流程中加入一个冻结、可拒绝触发的叶子动作反射器。它只替换叶子节点上的最后一次动作落地 LLM 调用；递归分解、父节点回溯和基于新观测的计划修正仍由 ReCAP 完成。
+[![Paper](https://img.shields.io/badge/arXiv-2608.16447-b31b1b.svg)](https://arxiv.org/abs/2608.16447)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本目录是从研究工程中整理出的独立发布包，可直接作为新的 GitHub 仓库根目录。它包含：
+Official implementation of **HaReCAP: Habitual-action Grounding for Recursive Large Language Model Agents**.
 
-- Robotouille 与 ALFWorld 两套实验代码；
-- 论文主实验使用的冻结规则库；
-- 单元测试、环境自检、快速试跑与完整复现入口；
-- 规则库重建脚本、实验结果汇总工具和参考指标；
-- 方法、代码结构与复现实验说明。
+HaReCAP reduces last-mile grounding redundancy in recursive LLM agents. It extracts frequent leaf decisions from successful ReCAP trajectories and compiles them offline into auditable one-step habitual-action rules. At inference time, HaReCAP skips the leaf-level LLM call only when one rule uniquely identifies a legal action in the current valid-action set; otherwise, execution falls back to the original ReCAP policy.
 
-![HaReCAP architecture](docs/figures/architecture.png)
+The paper evaluates HaReCAP in **Robotouille** and **ALFWorld** with Qwen3.5-27B. On episodes solved by both ReCAP and HaReCAP, token consumption is reduced by 14.67% on Robotouille synchronous tasks, 17.93% on Robotouille asynchronous tasks, and 20.08% on ALFWorld.
 
-## 目录结构
+[[Paper]](https://arxiv.org/abs/2608.16447)
+
+![HaReCAP architecture](figures/architecture.png)
+
+## Method
+
+HaReCAP preserves ReCAP's recursive control flow and changes only leaf-action grounding:
+
+1. Run ReCAP and collect successful leaf task–action decisions.
+2. Canonicalize the leaf task and action, aggregate repeated decisions, and freeze the resulting rule library.
+3. During execution, match the current leaf task against the frozen library.
+4. Execute the cached action only if it is uniquely determined, satisfies the support threshold, and appears in the environment's current valid-action set.
+5. Abstain and call the original ReCAP leaf policy whenever these conditions are not met.
+
+The Robotouille integration is implemented in [`experiments/robotouille/MATRIX/MATRIX/harecap.py`](experiments/robotouille/MATRIX/MATRIX/harecap.py). The ALFWorld runtime and integration are implemented in [`experiments/alfworld/MATRIX/MATRIX/chatbot.py`](experiments/alfworld/MATRIX/MATRIX/chatbot.py).
+
+## Repository structure
 
 ```text
-harecap-release/
-├── MATRIX/                         # Robotouille ReCAP / HaReCAP agent
-├── alfworld-recap/                # ALFWorld ReCAP / HaReCAP agent
-├── agents, backend, robotouille/  # Robotouille 环境与 agent 基础代码
-├── conf/                           # Hydra 实验配置
+.
+├── experiments/
+│   ├── robotouille/          # Robotouille environment, ReCAP, and HaReCAP
+│   └── alfworld/             # ALFWorld environment, ReCAP, and HaReCAP
 ├── data/
-│   ├── frozen_libraries/           # 论文实验使用的冻结规则库
-│   └── reference_metrics.json      # 论文结果核验值
-├── scripts/                        # 安装、自检、快速运行与完整复现入口
-├── tools/                          # 分片运行、规则提取、结果汇总工具
-├── tests/                          # 不调用 LLM 的方法级单元测试
-└── docs/                           # 方法、代码图谱和复现说明
+│   ├── robotouille/          # Frozen Robotouille rules and compiled events
+│   └── alfworld/             # Frozen ALFWorld habitual-action rules
+├── scripts/                  # Environment setup and experiment entry points
+└── figures/                  # Paper figures
 ```
 
-## 1. 无 API 的方法自检
+## LLM configuration
 
-只需要 Python 3.10+，不安装完整环境也能验证两套运行时的规则加载、唯一匹配、support 门控和拒绝触发逻辑：
-
-```bash
-python -m unittest discover -s tests -v
-python scripts/verify_release.py
-```
-
-## 2. Robotouille 快速运行
-
-建议 Python 3.10，并使用单独虚拟环境：
-
-### Linux / macOS
+Both environments use an OpenAI-compatible Chat Completions endpoint. Copy the example configuration and set the endpoint, model, and API key:
 
 ```bash
-bash scripts/setup_robotouille.sh
-source .venv-robotouille/bin/activate
 cp .env.example .env
 ```
 
-### Windows PowerShell
+```dotenv
+OPENAI_API_KEY=your_api_key
+OPENAI_BASE_URL=http://localhost:8000/v1
+LLM_MODEL=Qwen3.5-27B
+```
+
+The paper uses Qwen3.5-27B with non-thinking decoding. The decoding parameters can also be changed through the variables documented in [`.env.example`](.env.example).
+
+## Robotouille
+
+Robotouille requires Python 3.10.
+
+### Installation
+
+Linux or macOS:
+
+```bash
+bash scripts/setup_robotouille.sh
+source experiments/robotouille/.venv/bin/activate
+```
+
+Windows PowerShell:
 
 ```powershell
 ./scripts/setup_robotouille.ps1
-./.venv-robotouille/Scripts/Activate.ps1
-Copy-Item .env.example .env
+./experiments/robotouille/.venv/Scripts/Activate.ps1
 ```
 
-在 `.env` 中填写 OpenAI-compatible API 地址、密钥与模型名，然后运行一个同步任务 episode：
+### Run HaReCAP
+
+The following command evaluates the synchronous and asynchronous splits with the frozen rule library used in the paper:
 
 ```bash
-python scripts/run_robotouille_smoke.py
-```
-
-只查看将要执行的命令：
-
-```bash
-python scripts/run_robotouille_smoke.py --dry-run
-```
-
-论文协议的 HaReCAP 全量运行：
-
-```bash
-python scripts/reproduce_robotouille.py \
+python scripts/run_robotouille.py \
   --splits synchronous asynchronous \
   --num-shards 10 \
   --support 2
 ```
 
-## 3. ALFWorld 快速运行
+Use `--task-indices 0` to select individual task groups, or `--max-parallel-shards N` to limit concurrent workers. Results are written to `experiments/robotouille/outputs/harecap/`.
 
-ALFWorld 与 Robotouille 的依赖版本不同，请使用独立环境。推荐安装 `uv`：
+To rebuild the Robotouille library from the included compiled events:
 
-### Linux / macOS
+```bash
+python experiments/robotouille/rebuild_skill_library.py \
+  --events data/robotouille/compiled_events.json \
+  --output data/robotouille/rebuilt_leaf_reflex_library.json
+```
+
+To extract a new library from successful ReCAP trajectories:
+
+```bash
+python experiments/robotouille/build_skill_library.py \
+  --source-root experiments/robotouille/outputs/<recap-run> \
+  --splits synchronous asynchronous \
+  --output-dir experiments/robotouille/outputs/skill_library
+```
+
+## ALFWorld
+
+The locked ALFWorld environment uses Python 3.9.6 and [`uv`](https://docs.astral.sh/uv/). The setup script installs the dependencies and downloads the ALFWorld data.
+
+### Installation
+
+Linux or macOS:
 
 ```bash
 bash scripts/setup_alfworld.sh
-source alfworld-recap/.venv/bin/activate
+source experiments/alfworld/.venv/bin/activate
 ```
 
-### Windows PowerShell
+Windows PowerShell:
 
 ```powershell
 ./scripts/setup_alfworld.ps1
-./alfworld-recap/.venv/Scripts/Activate.ps1
+./experiments/alfworld/.venv/Scripts/Activate.ps1
 ```
 
-安装脚本会把数据下载到 `alfworld-recap/alfworld_data/`。随后可运行一个任务：
+### Run ReCAP and HaReCAP
 
 ```bash
-python scripts/run_alfworld_smoke.py
-```
-
-完整对照实验：
-
-```bash
-python scripts/reproduce_alfworld.py \
+python scripts/run_alfworld.py \
   --methods recap harecap \
+  --task-types 1,2,3,4,5,6 \
   --num-shards 10 \
   --support 2
 ```
 
-## 4. 规则库
+Results are written to `experiments/alfworld/outputs/`. To run only HaReCAP, pass `--methods harecap`.
 
-发布包默认使用：
-
-- Robotouille：`data/frozen_libraries/robotouille/frozen_leaf_reflex_library.json`
-- ALFWorld：`data/frozen_libraries/alfworld/frozen_habitual_action_library.json`
-
-运行时规则库保持冻结，不会被在线更新。Robotouille 规则可从随包提供的 3,785 条编译事件确定性重建：
+To build a new habitual-action library from successful ALFWorld episodes:
 
 ```bash
-python tools/rebuild_robotouille_library.py \
-  --events data/frozen_libraries/robotouille/compiled_events.json \
-  --output outputs/rebuilt_robotouille_library.json \
-  --min-support 1
+python experiments/alfworld/build_skill_library.py \
+  --episodes experiments/alfworld/outputs/<run>/recap/episodes.jsonl \
+  --output data/alfworld/habitual_action_library.json
 ```
 
-从新产生的成功 ReCAP 轨迹重新提取规则，见 [复现实验说明](docs/REPRODUCIBILITY.md)。
+## Citation
 
-## 5. 设计边界
+If you find HaReCAP useful, please cite:
 
-HaReCAP 不做以下操作：
+```bibtex
+@article{liu2026harecap,
+  title   = {HaReCAP: Habitual-action Grounding for Recursive Large Language Model Agents},
+  author  = {Liu, Shen and Xu, Zhenguo and Wang, Shaopu and Gao, Yike and Wang, Chunlei},
+  journal = {arXiv preprint arXiv:2608.16447},
+  year    = {2026}
+}
+```
 
-- 不替换中间层规划；
-- 不执行多步 macro skill；
-- 不修改或模糊匹配环境动作；
-- 不在失败或歧义时强制命中；
-- 不在线学习或跨实验污染规则库。
+## Acknowledgements
 
-只有任务键、对象约束、support 阈值和唯一合法动作同时满足时，叶子反射才执行；否则完整回退到原始 ReCAP 叶子 LLM。
+This codebase builds on ReCAP, Robotouille, ALFWorld, and PDDLGym. See [NOTICE.md](NOTICE.md) for attribution and third-party licensing notes.
 
-## 6. 文档
+## License
 
-- [方法说明](docs/METHOD.md)
-- [复现实验说明](docs/REPRODUCIBILITY.md)
-- [代码结构映射](docs/CODE_MAP.md)
-- [参考结果](docs/RESULTS.md)
-
-## License 与来源
-
-本项目延续原 Robotouille 代码的 MIT License。第三方依赖及 ALFWorld 数据遵循各自许可证；开源前请再核对论文、图片、数据和模型的发布许可。详见 [NOTICE.md](NOTICE.md)。
+This repository is released under the [MIT License](LICENSE).

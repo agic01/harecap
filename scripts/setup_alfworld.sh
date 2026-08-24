@@ -9,10 +9,11 @@ if ! command -v uv >/dev/null 2>&1; then
   exit 1
 fi
 
-uv sync --project alfworld-recap --python 3.9.6 --locked
+ALFWORLD_DIR="$ROOT_DIR/experiments/alfworld"
+uv sync --project "$ALFWORLD_DIR" --python 3.9.6 --locked
 
-ALFWORLD_DATA="$ROOT_DIR/alfworld-recap/alfworld_data" \
-  uv run --project alfworld-recap alfworld-download --data-dir "$ROOT_DIR/alfworld-recap/alfworld_data"
+ALFWORLD_DATA="$ALFWORLD_DIR/alfworld_data" \
+  uv run --project "$ALFWORLD_DIR" alfworld-download --data-dir "$ALFWORLD_DIR/alfworld_data"
 
 echo "ALFWorld environment and data are ready."
-echo "Activate it with: source alfworld-recap/.venv/bin/activate"
+echo "Activate it with: source experiments/alfworld/.venv/bin/activate"

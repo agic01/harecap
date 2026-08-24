@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 
+.venv/
 .venv*/
 venv/
 __pycache__/
@@ -19,14 +20,15 @@ logs_*/
 *.log
 *.mp4
 
-alfworld-recap/.deps/
-alfworld-recap/.venv/
-alfworld-recap/alfworld_data/
-alfworld-recap/outputs/
-alfworld-recap/logs_*/
+experiments/robotouille/.venv/
+experiments/robotouille/outputs/
+experiments/alfworld/.deps/
+experiments/alfworld/.venv/
+experiments/alfworld/alfworld_data/
+experiments/alfworld/outputs/
+experiments/alfworld/logs_*/
 
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
-
